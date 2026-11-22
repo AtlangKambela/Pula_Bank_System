@@ -1,0 +1,45 @@
+package com.pulabank.pula_bank_system.domain;
+
+import com.pulabank.pula_bank_system.enums.Branch;
+import com.pulabank.pula_bank_system.enums.Role;
+
+public class Staff extends GeneralUser {
+    private String employeeId;
+    private String staffName;
+    private String staffSurname;
+    private Branch branch;
+
+    public Staff(String userId, String username, String passwordHash, Role role, boolean locked, String employeeId, String staffName, String staffSurname, Branch branch) {
+        super(userId, username, passwordHash, role, locked);
+        this.employeeId = employeeId;
+        this.staffName = staffName;
+        this.staffSurname = staffSurname;
+        this.branch = branch;
+    }
+
+    public String getEmployeeId() {
+        return employeeId;
+    }
+    public void setEmployeeId(String employeeId) {
+        this.employeeId = employeeId;
+    }
+    public String getStaffName() {
+        return staffName;
+    }
+    public void setStaffName(String staffName) {
+        this.staffName = staffName;
+    }
+    public String getStaffSurname() {
+        return staffSurname;
+    }
+    public void setStaffSurname(String staffSurname) {
+        this.staffSurname = staffSurname;
+    }
+    public Branch getBranch() {
+        return branch;
+    }
+
+    public void setBranch(Branch branch) {
+        this.branch = branch;
+    }
+}

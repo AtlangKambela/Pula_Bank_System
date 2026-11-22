@@ -3,12 +3,13 @@ package com.pulabank.pula_bank_system.domain;
 import com.pulabank.pula_bank_system.enums.Role;
 
 import java.util.ArrayList;
+import java.util.List;
 
 abstract class Customer extends GeneralUser {
     private final String customerId;
     private String address;
     private String phoneNumber;
-    private ArrayList<Accounts> accounts = new ArrayList<Accounts>();
+    private List<Account> accounts = new ArrayList<Account>();
 
     protected Customer(String userId, String username, String passwordHash, Role role, boolean locked, String customerId, String address, String phoneNumber) {
         super(userId, username, passwordHash, role, locked);
