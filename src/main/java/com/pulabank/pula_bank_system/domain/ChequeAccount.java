@@ -5,29 +5,14 @@ import com.pulabank.pula_bank_system.enums.Branch;
 import com.pulabank.pula_bank_system.interfaces.Withdrawable;
 
 public class ChequeAccount extends Account implements Withdrawable {
-    private String employerName;
-    private String employerAddress;
 
-    ChequeAccount(String customerId, double balance, Branch accountBranch, String employerName, String employerAddress){
-        super(customerId, AccountType.CHEQUE, balance, accountBranch);
-        this.employerName = employerName;
-        this.employerAddress = employerAddress;
-    }
+    ChequeAccount(Customer customer, double balance, Branch accountBranch){
+        if(!customer.canOpenChequeAccount()){
+            throw new IllegalArgumentException("Must be employed to be able to open cheque account. UPDATE your details under the Profile Tab." );
+        }
 
-    public String getEmployerName() {
-        return employerName;
-    }
+        super(customer.getCustomerId(), AccountType.CHEQUE, balance, accountBranch);
 
-    public void setEmployerName(String employerName) {
-        this.employerName = employerName;
-    }
-
-    public String getEmployerAddress() {
-        return employerAddress;
-    }
-
-    public void setEmployerAddress(String employerAddress) {
-        this.employerAddress = employerAddress;
     }
 
     @Override

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pulabank.pula_bank_system.ui.DashboardCommonView">
+    <Label fx:id="balanceLabel" text="Remaining Balance: BWP 0.00" textFill="#1c545b">
+      <font>
+         <Font size="23.0" />
+      </font></Label>
+
+    <ComboBox fx:id="accountSelector" maxWidth="Infinity" promptText="Select account" />
+   <Line endX="400.0" stroke="#1c545b" />
+   <Label fx:id="balanceLabel11" layoutX="15.0" layoutY="514.0" text="Transaction History" textFill="#1c545b">
+      <font>
+         <Font size="20.0" />
+      </font>
+   </Label>
+    <TextArea fx:id="transactionHistoryArea" editable="false" prefHeight="400.0" prefWidth="500.0" />
+   <Button onAction="#showTransactionHistory" prefWidth="70.0" text="Display" />
+   <Line endX="400.0" layoutX="15.0" layoutY="96.0" stroke="#1c545b" />
+   <Label fx:id="balanceLabel1" layoutX="10.0" layoutY="46.0" text="Transact" textFill="#1c545b">
+      <font>
+         <Font size="20.0" />
+      </font>
+   </Label>
+
+    <HBox alignment="TOP_RIGHT" spacing="10">
+       <TextField fx:id="amountField" prefWidth="345.0" promptText="Amount" />
+        <Button onAction="#submitDeposit" prefWidth="70.0" text="Deposit" />
+        <Button onAction="#submitWithdrawal" text="Withdraw" />
+      <Button layoutX="340.0" layoutY="10.0" onAction="#clearAmountField" prefWidth="70.0" style="-fx-background-color: red;" text="Clear" textFill="WHITE" />
+    </HBox>
+   <padding>
+      <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+   </padding>
+</VBox>

@@ -5,21 +5,21 @@ import com.pulabank.pula_bank_system.enums.Role;
 import java.util.ArrayList;
 import java.util.List;
 
-abstract class Customer extends GeneralUser {
+public abstract class Customer extends GeneralUser {
     private final String customerId;
     private String address;
     private String phoneNumber;
     private List<Account> accounts = new ArrayList<Account>();
 
-    protected Customer(String userId, String username, String passwordHash, Role role, boolean locked, String customerId, String address, String phoneNumber) {
-        super(userId, username, passwordHash, role, locked);
-        this.customerId = customerId;
+    protected Customer(String username, String passwordHash, Role role, boolean locked, String address, String phoneNumber) {
+        super(username, passwordHash, role, locked);
+        this.customerId = "0";
         this.address = address;
         this.phoneNumber = phoneNumber;
     }
 
     public ArrayList<Account> getOwnedAccounts() {
-        return null;//TODO Implement
+        return (ArrayList<Account>) this.accounts;
     }
 
     public void updateContactDetails(String address, String phone) {
@@ -48,7 +48,5 @@ abstract class Customer extends GeneralUser {
         return false; //TODO Implement
     }
 
-//    public boolean canOpenChequeAccount() {
-//        return false;//TODO Implement
-//    }
+    abstract boolean canOpenChequeAccount();
 }

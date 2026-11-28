@@ -10,7 +10,10 @@ module com.pulabank.pula_bank_system {
     requires org.kordamp.bootstrapfx.core;
     requires eu.hansolo.tilesfx;
     requires java.management;
+    requires java.desktop;
 
-    opens com.pulabank.pula_bank_system to javafx.fxml;
-    exports com.pulabank.pula_bank_system;
+    exports com.pulabank.pula_bank_system.ui to javafx.graphics;
+    exports com.pulabank.pula_bank_system.enums;
+    exports com.pulabank.pula_bank_system.domain;
+    opens com.pulabank.pula_bank_system.ui to javafx.fxml;
 }

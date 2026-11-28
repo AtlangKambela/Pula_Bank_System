@@ -11,8 +11,8 @@ public class GeneralUser {
     static final int MAX_FAILED_ATTEMPTS = 3;
     private int failedLoginAttempts;
 
-    public GeneralUser(String userId, String username, String passwordHash, Role role, boolean locked) {
-        this.userId = userId;
+    public GeneralUser(String username, String passwordHash, Role role, boolean locked) {
+        this.userId = "0";
         this.username = username;
         this.passwordHash = passwordHash; //TODO ADD HASH
         switch (role){

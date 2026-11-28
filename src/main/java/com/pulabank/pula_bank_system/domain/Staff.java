@@ -9,12 +9,18 @@ public class Staff extends GeneralUser {
     private String staffSurname;
     private Branch branch;
 
-    public Staff(String userId, String username, String passwordHash, Role role, boolean locked, String employeeId, String staffName, String staffSurname, Branch branch) {
-        super(userId, username, passwordHash, role, locked);
+    public Staff(String username, String passwordHash, Role role, boolean locked, String employeeId, String staffName, String staffSurname, Branch branch) {
+        super(username, passwordHash, role, locked);
         this.employeeId = employeeId;
         this.staffName = staffName;
         this.staffSurname = staffSurname;
         this.branch = branch;
+    }
+
+
+    //TODO UPDATE FIX TO OTHER CLASS
+    public Staff(String username, String passwordHash, Role role, boolean locked, String staffName, String staffSurname, Branch branch) {
+        this(username, passwordHash, role, false, null, staffName, staffSurname, branch);
     }
 
     public String getEmployeeId() {

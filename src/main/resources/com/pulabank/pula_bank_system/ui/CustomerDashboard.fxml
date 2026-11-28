@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Accordion?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<SplitPane dividerPositions="0.25" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pulabank.pula_bank_system.ui.CustomerDashboardView">
+   <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="398.0" prefWidth="214.0" style="-fx-background-color: #1C545B;">
+      <ImageView fitHeight="56.0" fitWidth="61.0" layoutX="9.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true">
+         <Image url="@images/logow.png" />
+      </ImageView>
+      <Label layoutX="79.0" layoutY="6.0" prefHeight="54.0" prefWidth="237.0" text="PULA BANK™" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="36.0" />
+         </font>
+      </Label>
+      <Label layoutX="78.0" layoutY="37.0" prefHeight="42.0" prefWidth="204.0" text="ONLINE BANKING" textFill="WHITE">
+         <font>
+            <Font size="25.0" />
+         </font>
+      </Label>
+      <ImageView fitHeight="675.0" fitWidth="523.0" layoutX="-155.0" layoutY="123.0" pickOnBounds="true" preserveRatio="true">
+         <Image url="@images/BOSS.png" />
+      </ImageView>
+      <Label layoutX="3.0" layoutY="767.0" prefHeight="42.0" prefWidth="309.0" style="-fx-wrap-text: #1C545B;" text="© 2026 PulaBank. by Atlang Romeo Kambela." textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <ImageView fitHeight="123.0" fitWidth="103.0" layoutX="180.0" layoutY="140.0" pickOnBounds="true" preserveRatio="true">
+         <Image url="@images/comments-dollar-solid.png" />
+      </ImageView>
+      <Label layoutX="5.0" layoutY="81.0" prefHeight="36.0" prefWidth="309.0" text="Welcome..." textFill="WHITE" underline="true">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+   </AnchorPane>
+   <TabPane prefHeight="398.0" prefWidth="328.0" tabClosingPolicy="UNAVAILABLE">
+      <Tab text="Transactions">
+         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+         <fx:include fx:id="common" source="DashboardCommon.fxml">
+         </fx:include>
+      </Tab>
+      <Tab text="Profile">
+         <ScrollPane prefHeight="200.0" prefWidth="200.0">
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="806.0" prefWidth="938.0">
+               <Label layoutX="89.0" layoutY="599.0" text="User Id">
+                  <font>
+                     <Font size="26.0" />
+                  </font>
+               </Label>
+               <Line endX="100.0" endY="549.3333129882812" layoutX="281.0" layoutY="248.0" startX="100.0" startY="-169.26666259765625" stroke="#1c545b" />
+               <Label layoutX="89.0" layoutY="646.0" text="Username">
+                  <font>
+                     <Font size="26.0" />
+                  </font>
+               </Label>
+               <Label layoutX="89.0" layoutY="693.0" text="Password">
+                  <font>
+                     <Font size="26.0" />
+                  </font>
+               </Label>
+               <Label layoutX="90.0" layoutY="739.0" text="Customer Id">
+                  <font>
+                     <Font size="26.0" />
+                  </font>
+               </Label>
+               <Label layoutX="91.0" layoutY="210.0" text="Address">
+                  <font>
+                     <Font size="26.0" />
+                  </font>
+               </Label>
+               <Label layoutX="89.0" layoutY="257.0" prefHeight="38.0" prefWidth="263.0" text="Phone Number">
+                  <font>
+                     <Font size="26.0" />
+                  </font>
+               </Label>
+               <Label layoutX="90.0" layoutY="73.0" text="Name">
+                  <font>
+                     <Font size="26.0" />
+                  </font>
+               </Label>
+               <Label layoutX="90.0" layoutY="119.0" text="Surname">
+                  <font>
+                     <Font size="26.0" />
+                  </font>
+               </Label>
+               <Label layoutX="14.0" layoutY="10.0" text="Personal Details" textFill="#1c545b">
+                  <font>
+                     <Font name="System Bold" size="26.0" />
+                  </font>
+               </Label>
+               <Label layoutX="14.0" layoutY="550.0" text="User Account Details" textFill="#1c545b">
+                  <font>
+                     <Font name="System Bold" size="26.0" />
+                  </font>
+               </Label>
+               <Label layoutX="90.0" layoutY="164.0" text="Omang / ID">
+                  <font>
+                     <Font size="26.0" />
+                  </font>
+               </Label>
+               <RadioButton fx:id="radioEmployed" layoutX="92.0" layoutY="364.0" mnemonicParsing="false" text="Employed">
+                  <toggleGroup>
+                     <ToggleGroup fx:id="employmentStatus" />
+                  </toggleGroup>
+                  <font>
+                     <Font size="20.0" />
+                  </font>
+               </RadioButton>
+               <RadioButton fx:id="radioUnemployed" layoutX="92.0" layoutY="400.0" mnemonicParsing="false" text="Unemployed" toggleGroup="$employmentStatus">
+                  <font>
+                     <Font size="20.0" />
+                  </font>
+               </RadioButton>
+               <TextField fx:id="txtEmployerName" layoutX="413.0" layoutY="440.0" prefHeight="42.0" prefWidth="475.0" />
+               <Label layoutX="140.0" layoutY="443.0" text="Company Name">
+                  <font>
+                     <Font size="26.0" />
+                  </font>
+               </Label>
+               <Label layoutX="138.0" layoutY="490.0" text="Company Address">
+                  <font>
+                     <Font size="26.0" />
+                  </font>
+               </Label>
+               <TextField fx:id="txtEmployeerAddress" layoutX="412.0" layoutY="488.0" prefHeight="42.0" prefWidth="475.0" />
+               <Label layoutX="89.0" layoutY="303.0" prefHeight="38.0" prefWidth="259.0" text="Date of Birth">
+                  <font>
+                     <Font size="26.0" />
+                  </font>
+               </Label>
+               <TextField fx:id="txtPhone" layoutX="412.0" layoutY="255.0" prefHeight="42.0" prefWidth="475.0" />
+               <TextField fx:id="txtOmang" editable="false" layoutX="413.0" layoutY="159.0" prefHeight="42.0" prefWidth="475.0" />
+               <TextField fx:id="txtAddress" layoutX="412.0" layoutY="207.0" prefHeight="42.0" prefWidth="475.0" />
+               <TextField fx:id="txtName" editable="false" layoutX="412.0" layoutY="64.0" prefHeight="42.0" prefWidth="475.0" />
+               <TextField fx:id="txtSurname" layoutX="413.0" layoutY="112.0" prefHeight="42.0" prefWidth="475.0" />
+               <TextField fx:id="txtCustomerid" editable="false" layoutX="413.0" layoutY="736.0" prefHeight="42.0" prefWidth="475.0" />
+               <TextField fx:id="txtUserId" editable="false" layoutX="413.0" layoutY="593.0" prefHeight="42.0" prefWidth="475.0" />
+               <TextField fx:id="txtUsername" editable="false" layoutX="412.0" layoutY="641.0" prefHeight="42.0" prefWidth="475.0" />
+               <PasswordField fx:id="txtUpdatePassword" layoutX="412.0" layoutY="688.0" prefHeight="42.0" prefWidth="475.0" />
+               <Button layoutX="767.0" layoutY="10.0" lineSpacing="1.0" mnemonicParsing="false" onAction="#updateDetails" style="-fx-background-color: green;" text="    UPDATE    " textFill="WHITE">
+                  <font>
+                     <Font name="System Bold" size="16.0" />
+                  </font>
+               </Button>
+               <Button cancelButton="true" layoutX="642.0" layoutY="10.0" lineSpacing="1.0" mnemonicParsing="false" onAction="#clearForm" style="-fx-background-color: red;" text="  CLEAR ALL  " textFill="WHITE">
+                  <font>
+                     <Font name="System Bold" size="16.0" />
+                  </font>
+               </Button>
+               <Label fx:id="labelFormErrors" layoutX="275.0" layoutY="15.0" prefHeight="27.0" prefWidth="367.0" text="◈" textFill="RED">
+                  <font>
+                     <Font size="16.0" />
+                  </font>
+               </Label>
+               <DatePicker fx:id="DPDates" layoutX="412.0" layoutY="306.0" prefHeight="36.0" prefWidth="474.0" />
+            </AnchorPane>
+         </ScrollPane>
+      </Tab>
+      <Tab text="Applications">
+         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+            <Accordion layoutX="-7.0" layoutY="1.0" prefHeight="769.0" prefWidth="960.0">
+               <panes>
+                  <TitledPane animated="false" text="OPEN ACCOUNT">
+                     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                        <Line endX="100.0" endY="95.73333740234375" layoutX="210.0" layoutY="396.0"
+                              startX="100.0" startY="-147.20001220703125" stroke="#1c545b"/>
+                        <TextField fx:id="txtOpeningDeposit" editable="false" layoutX="22.0" layoutY="340.0"
+                                   prefHeight="42.0" prefWidth="255.0" promptText="P0.00"/>
+                        <Label layoutX="341.0" layoutY="342.0" text="Deposit">
+                           <font>
+                              <Font size="26.0"/>
+                           </font>
+                        </Label>
+                        <Label layoutX="341.0" layoutY="409.0" text="Branch">
+                           <font>
+                              <Font size="26.0"/>
+                           </font>
+                        </Label>
+                        <ComboBox fx:id="branchDropdown" layoutX="21.0" layoutY="409.0" prefHeight="36.0"
+                                  prefWidth="256.0" promptText="Choose one..."/>
+                        <Label layoutX="342.0" layoutY="281.0" text="Pick an Account type">
+                           <font>
+                              <Font size="26.0"/>
+                           </font>
+                        </Label>
+                        <ComboBox fx:id="openAccDropdown" layoutX="22.0" layoutY="281.0" prefHeight="36.0"
+                                  prefWidth="254.0" promptText="Choose one..."/>
+                        <Label layoutX="130.0" layoutY="70.0" prefHeight="68.0" prefWidth="727.0"
+                               text="OPEN AN ACCOUNT WITH US!!!" textAlignment="CENTER" textFill="#1c545b">
+                           <font>
+                              <Font name="System Bold Italic" size="46.0"/>
+                           </font>
+                        </Label>
+                        <ImageView fitHeight="41.0" fitWidth="46.0" layoutX="587.0" layoutY="279.0"
+                                   pickOnBounds="true" preserveRatio="true">
+                           <Image url="@images/cc-visa-brands-solid (1).png"/>
+                        </ImageView>
+                        <ImageView fitHeight="600.0" fitWidth="804.0" layoutX="399.0" layoutY="173.0"
+                                   pickOnBounds="true" preserveRatio="true">
+                           <Image url="@images/Professional Pula Bank Staff Portrait.png"/>
+                        </ImageView>
+                        <Button layoutX="110.0" layoutY="498.0" mnemonicParsing="false" onAction="#openAccount"
+                                prefHeight="38.0" prefWidth="106.0" style="-fx-background-color: #1c545b;"
+                                text="OPEN" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="22.0"/>
+                           </font>
+                        </Button>
+                        <Label fx:id="accountOpeningErrorLabel" layoutX="29.0" layoutY="142.0"
+                               prefHeight="27.0" prefWidth="925.0" text="◈" textFill="RED">
+                           <font>
+                              <Font size="16.0"/>
+                           </font>
+                        </Label>
+                     </AnchorPane>
+                  </TitledPane>
+                  <TitledPane animated="false" text="CLOSE ACCOUNT">
+                     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                        <Label layoutX="423.0" layoutY="264.0" text="Password">
+                           <font>
+                              <Font size="26.0"/>
+                           </font>
+                        </Label>
+                        <Button layoutX="203.0" layoutY="393.0" mnemonicParsing="false"
+                                onAction="#closeAccount" prefHeight="38.0" prefWidth="106.0"
+                                style="-fx-background-color: red;" text="CLOSE" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="22.0"/>
+                           </font>
+                        </Button>
+                        <Label layoutX="245.0" layoutY="34.0" prefHeight="68.0" prefWidth="467.0"
+                               text="CLOSE AN ACCOUNT" textAlignment="CENTER" textFill="#1c545b">
+                           <font>
+                              <Font name="System Bold Italic" size="46.0"/>
+                           </font>
+                        </Label>
+                        <ComboBox fx:id="closingAccountDropdown" layoutX="129.0" layoutY="209.0"
+                                  prefHeight="36.0" prefWidth="254.0" promptText="Choose one..."/>
+                        <Label fx:id="accountClosingErrorLabel" layoutX="19.0" layoutY="119.0"
+                               prefHeight="27.0" prefWidth="925.0" text="◈" textFill="RED">
+                           <font>
+                              <Font size="16.0"/>
+                           </font>
+                        </Label>
+                        <Label layoutX="423.0" layoutY="207.0" text="CHOOSE ACCOUNT">
+                           <font>
+                              <Font size="26.0"/>
+                           </font>
+                        </Label>
+                        <Line endX="100.0" endY="27.73333740234375" layoutX="305.0" layoutY="343.0"
+                              startX="100.0" startY="-147.20001220703125" stroke="#1c545b"/>
+                        <PasswordField fx:id="txtPassword" layoutX="129.0" layoutY="265.0" prefHeight="36.0"
+                                       prefWidth="254.0"/>
+                        <Label layoutX="423.0" layoutY="318.0" text="Confirm Password">
+                           <font>
+                              <Font size="26.0"/>
+                           </font>
+                        </Label>
+                        <PasswordField fx:id="txtCPassword" layoutX="129.0" layoutY="319.0" prefHeight="36.0"
+                                       prefWidth="254.0"/>
+                        <ImageView fitHeight="544.0" fitWidth="371.0" layoutX="595.0" layoutY="151.0"
+                                   pickOnBounds="true" preserveRatio="true">
+                           <Image url="@images/Pula Bank Staff Waving Portrait.png"/>
+                        </ImageView>
+                     </AnchorPane>
+                  </TitledPane>
+                  <TitledPane animated="false" text="TERMINATE USER">
+                     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                        <Label layoutX="112.0" layoutY="11.0" prefHeight="68.0" prefWidth="467.0"
+                               text="CLOSE AN PROFILE" textAlignment="CENTER" textFill="#1c545b">
+                           <font>
+                              <Font name="System Bold Italic" size="46.0"/>
+                           </font>
+                        </Label>
+                        <Label fx:id="userCloseErrorLabel" layoutX="12.0" layoutY="72.0" prefHeight="27.0"
+                               prefWidth="925.0" text="ONCE CLOSED, IT CANNOT BE RE-INSTATED" textFill="RED">
+                           <font>
+                              <Font size="16.0"/>
+                           </font>
+                        </Label>
+                        <Button layoutX="40.0" layoutY="110.0" mnemonicParsing="false"
+                                onAction="#terminateUser" prefHeight="46.0" prefWidth="160.0"
+                                style="-fx-background-color: red;" text="TERMINATE" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="22.0"/>
+                           </font>
+                        </Button>
+                     </AnchorPane>
+                  </TitledPane>
+               </panes>
+            </Accordion>
+         </AnchorPane>
+      </Tab>
+   </TabPane>
+</SplitPane>

@@ -9,8 +9,8 @@ public class Organisation extends Customer{
     private final String businessId;
     private final LocalDate dateOfInception;
 
-    public Organisation(String userId, String username, String passwordHash, Role role, boolean locked, String customerId, String address, String phoneNumber, String businessName, String businessId, LocalDate dateOfInception) {
-        super(userId, username, passwordHash, role, locked, customerId, address, phoneNumber);
+    public Organisation(String username, String passwordHash, Role role, boolean locked, String address, String phoneNumber, String businessName, String businessId, LocalDate dateOfInception) {
+        super(username, passwordHash, role, locked, address, phoneNumber);
         this.businessName = businessName;
         this.businessId = businessId;
         this.dateOfInception = dateOfInception;
@@ -28,5 +28,9 @@ public class Organisation extends Customer{
 
     public LocalDate getDateOfInception() {
         return dateOfInception;
+    }
+
+    public boolean canOpenChequeAccount(){
+        return true;
     }
 }
