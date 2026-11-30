@@ -69,6 +69,9 @@ public class Individual extends Customer {
     }
 
     @Override
+    public String getDisplayName() { return name + " " + surname; }
+
+    @Override
     public boolean canOpenChequeAccount(){
         return isEmployed();
     }

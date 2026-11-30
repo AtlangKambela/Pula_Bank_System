@@ -9,21 +9,22 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 public abstract class Account {
     private final String customerId;
-    private final String accountNumber;
+    private String accountNumber;
     private final AccountType accountType;
     private AccountStatus status;
     private double balance;
-    private final LocalDate dateOpened;
+    private LocalDate dateOpened;
     private final Branch accountBranch;
     private final List<Transaction> transactions = new ArrayList<>();
 
     public Account(String customerId, AccountType accountType, double balance, Branch accountBranch) {
         this.customerId = customerId;
         this.accountType = accountType;
-        this.accountNumber = "12345678910";
+        this.accountNumber = String.valueOf(ThreadLocalRandom.current().nextLong(10_000_000_000L, 100_000_000_000L));
         this.status = AccountStatus.ACTIVE;
         this.balance = balance;
         this.dateOpened = LocalDate.now();
@@ -43,7 +44,7 @@ public abstract class Account {
     }
 
     //TODO --- 1. 6 MONTHS WITH ZERO ACTIVITY CHANGES STATE TO INACTIVE
-    //TODO --- 2. ADMIN TO EITHER CLOSE OR BLOCK
+
     public void setStatus(AccountStatus status) {
         this.status = status;
     }
@@ -66,6 +67,22 @@ public abstract class Account {
 
     public List<Transaction> getTransactions() {
         return transactions;
+    }
+
+    //only AccountFactory uses this to rebuild an account from the database
+    void restoreState(String accountNumber, AccountStatus status, double balance, LocalDate dateOpened) {
+        this.accountNumber = accountNumber;
+        this.status = status;
+        this.balance = balance;
+        this.dateOpened = dateOpened;
+    }
+
+    // Records the opening deposit as the account's first transaction called once, right after creation
+    public Transaction recordOpeningDeposit() {
+        if (balance <= 0) {
+            return null;
+        }
+        return recordTransaction(TransactionType.DEPOSIT, balance, balance, "Opening deposit");
     }
 
     public Transaction deposit(double amount) {
@@ -98,33 +115,30 @@ public abstract class Account {
         return transact;
     }
 
-    public String generateStatement(ArrayList<Transaction> transactions) {
-        StringBuilder statement = new StringBuilder();
-
-        //HEADER
-        statement.append(String.format("%-15s %-18s %-18s %-12s %-15s %-20s %-15s, %n", "TransactionId", "Account Number", "Transaction Type", "Amount",
-                "Balance After", "Timestamp", "Reference"));
-
-        statement.append(String.format("%n%n"));
-
-        //CONTENTS
-        for (Transaction transaction : transactions) {
-            statement.append(String.format("%-15s %-18s %-18s %-12.2f %-15.2f %-20s %-15s, %n", transaction.transactionId(), transaction.accountNumber(),
-                    transaction.type(), transaction.amount(), transaction.balanceAfter(),transaction.timestamp(), transaction.reference()));
+    public String generateStatement(List<Transaction> history) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.format("Statement for account %s (%s, %s)%n", accountNumber, getAccountType(), accountBranch));
+        sb.append(String.format("%-6s %-20s %-10s %12s %14s  %s%n", "ID", "Date", "Type", "Amount", "Balance", "Reference"));
+        for (Transaction t : history) {
+            sb.append(String.format("%-6d %-20s %-10s %12.2f %14.2f  %s%n", t.transactionId(),
+                    t.timestamp().toString().replace('T', ' ').substring(0, 19), t.type(), t.amount(), t.balanceAfter(),
+                    t.reference() == null ? "" : t.reference()));
         }
-
-        return statement.toString();
+        sb.append(String.format("%nClosing balance: BWP %.2f%n", balance));
+        return sb.toString();
     }
 
     public boolean closeAccount(){
-        if (status == AccountStatus.BLOCKED) {
-            throw new IllegalStateException("Account is currently BLOCKED.");
-        }
-
         if (status == AccountStatus.CLOSED) {
             throw new IllegalStateException("Account already CLOSED.");
         }
-        AccountStatus status = AccountStatus.CLOSED;
+        if (status == AccountStatus.BLOCKED) {
+            throw new IllegalStateException("Account is currently BLOCKED.");
+        }
+        if (Math.abs(balance) > 0.005) {
+            throw new IllegalStateException(String.format("An account can only be closed when its balance is zero (current balance: P%.2f).", balance));
+        }
+        status = AccountStatus.CLOSED;
         return true;
     }
 

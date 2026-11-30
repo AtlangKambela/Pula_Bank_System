@@ -154,7 +154,7 @@
         </Tab>
         <Tab text="MONEY MANAGEMENT">
             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                <Button layoutX="493.0" layoutY="171.0" mnemonicParsing="false" onAction="#closeAccount" prefHeight="38.0" prefWidth="99.0" style="-fx-background-color: red;" text="Apply" textFill="WHITE">
+                <Button layoutX="493.0" layoutY="171.0" mnemonicParsing="false" onAction="#payInterest" prefHeight="38.0" prefWidth="99.0" style="-fx-background-color: red;" text="Apply" textFill="WHITE">
                     <font>
                         <Font name="System Bold Italic" size="15.0" />
                     </font>

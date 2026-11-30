@@ -20,8 +20,11 @@ public class Staff extends GeneralUser {
 
     //TODO UPDATE FIX TO OTHER CLASS
     public Staff(String username, String passwordHash, Role role, boolean locked, String staffName, String staffSurname, Branch branch) {
-        this(username, passwordHash, role, false, null, staffName, staffSurname, branch);
+        this(username, passwordHash, role, locked, null, staffName, staffSurname, branch);
     }
+
+    @Override
+    public String getDisplayName() { return staffName + " " + staffSurname; }
 
     public String getEmployeeId() {
         return employeeId;

@@ -6,14 +6,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Customer extends GeneralUser {
-    private final String customerId;
+    private String customerId = "0";
     private String address;
     private String phoneNumber;
     private List<Account> accounts = new ArrayList<Account>();
 
     protected Customer(String username, String passwordHash, Role role, boolean locked, String address, String phoneNumber) {
         super(username, passwordHash, role, locked);
-        this.customerId = "0";
         this.address = address;
         this.phoneNumber = phoneNumber;
     }
@@ -25,6 +24,14 @@ public abstract class Customer extends GeneralUser {
     public void updateContactDetails(String address, String phone) {
         this.address = address;
         this.phoneNumber = phone;
+    }
+
+    // Called once by the DAO after INSERT or when loading a row
+    public void assignCustomerId(String id) {
+        if (!"0".equals(this.customerId)) {
+            throw new IllegalStateException("Customer id already assigned.");
+        }
+        this.customerId = id;
     }
 
     public String getCustomerId() {

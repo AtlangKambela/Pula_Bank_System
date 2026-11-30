@@ -13,7 +13,7 @@ public class SavingsAccount extends Account implements InterestBearing {
 
     @Override
     public Transaction applyInterest(){
-        return creditInterest(0.0005);
+        return creditInterest(MONTHLY_RATE);
     }
 
     @Override

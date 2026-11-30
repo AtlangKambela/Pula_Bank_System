@@ -23,6 +23,14 @@ public class BankApplication extends Application {
         delay.setOnFinished(event -> {
             splashStage.close();
             Stage mainStage = new Stage();
+            try {
+                AppContext.start();                       // opens the database, seeds demo data, builds the controllers
+            } catch (RuntimeException e) {
+                e.printStackTrace();
+                ViewSupport.error("The application could not start: " + e.getMessage());
+                javafx.application.Platform.exit();
+                return;
+            }
             SceneNavigator.setStage(mainStage);
             SceneNavigator.SwitchScene("/com/pulabank/pula_bank_system/ui/LoginView.fxml", "Login Screen");
         });
@@ -32,5 +40,5 @@ public class BankApplication extends Application {
 
     static void main(String[] args) {
             Application.launch(BankApplication.class, args);
-        }
+    }
 }

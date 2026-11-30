@@ -8,14 +8,15 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="15.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pulabank.pula_bank_system.ui.LoginView">
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="15.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pulabank.pula_bank_system.ui.LoginView">
        <ImageView fitHeight="150.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
            <Image url="@images/logo.png" />
        </ImageView>
       <Label fx:id="loginUsernameLabel" text="Username" />
-      <TextField fx:id="LabelLoginUsername" maxWidth="258.0" prefHeight="26.0" prefWidth="258.0" />
-      <Label fx:id="btnLoginPassword" layoutX="10.0" layoutY="10.0" text="Password" />
-      <PasswordField fx:id="LabelLoginPassword" maxWidth="258.0" prefHeight="26.0" prefWidth="258.0" />
+      <TextField fx:id="txtLoginUsername" maxWidth="258.0" prefHeight="26.0" prefWidth="258.0" />
+      <Label fx:id="LabelLoginPassword" layoutX="10.0" layoutY="10.0" text="Password" />
+      <PasswordField fx:id="txtLoginPassword" maxWidth="258.0" prefHeight="26.0" prefWidth="258.0" />
+   <Label fx:id="LabelError" layoutX="285.0" layoutY="235.0" textFill="RED" />
       <Button fx:id="btnLogin" mnemonicParsing="false" text="Login" />
-      <Button fx:id="btnToRegister" mnemonicParsing="false" onAction="#toRegister" text="Register" />
+      <Button fx:id="btnToRegister" mnemonicParsing="false" text="Register" />
 </VBox>

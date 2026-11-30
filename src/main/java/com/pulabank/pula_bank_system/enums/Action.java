@@ -13,5 +13,6 @@ public enum Action {
     DELETE_CUSTOMER,
     UNLOCK_USER,
     PAY_INTEREST,
-    CREATE_STAFF
+    CREATE_STAFF,
+    UPDATE_CUSTOMER
 }

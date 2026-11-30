@@ -30,7 +30,11 @@ public class Organisation extends Customer{
         return dateOfInception;
     }
 
+    @Override
     public boolean canOpenChequeAccount(){
-        return true;
+        return false;   // requirement: cheque accounts are limited to employed individuals
     }
+
+    @Override
+    public String getDisplayName() { return businessName; }
 }
